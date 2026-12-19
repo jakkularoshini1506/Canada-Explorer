@@ -1,0 +1,14 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: #F7F8F4;
+}
+
+a {
+  text-decoration: none;
+}
