@@ -112,7 +112,10 @@ function Explore() {
         <Grid container spacing={3}>
           {filteredDestinations.map((place) => (
             <Grid item xs={12} sm={6} md={4} key={place.id}>
-              <Card sx={{ height: "100%" }}>
+              <Card
+  sx={{ height: "100%", cursor: "pointer" }}
+  onClick={() => window.location.href = `/destination/${place.id}`}
+>
                 <CardMedia
                   component="img"
                   height="190"
