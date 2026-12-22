@@ -1,19 +1,19 @@
 
 import { useState } from "react";
+
 import {
   Container,
   Typography,
   Box,
   Grid,
-  Card,
-  CardMedia,
-  CardContent,
   Button,
   TextField,
   Chip,
 } from "@mui/material";
 
+import DestinationCard from "../components/DestinationCard";
 import destinations from "../data/destinations";
+import SuggestionForm from "../components/SuggestionForm";
 
 function Explore() {
   const [selectedSeason, setSelectedSeason] = useState("Summer");
@@ -65,9 +65,7 @@ function Explore() {
         {seasons.map((season) => (
           <Button
             key={season}
-            variant={
-              selectedSeason === season ? "contained" : "outlined"
-            }
+            variant={selectedSeason === season ? "contained" : "outlined"}
             onClick={() => setSelectedSeason(season)}
           >
             {season}
@@ -112,45 +110,12 @@ function Explore() {
         <Grid container spacing={3}>
           {filteredDestinations.map((place) => (
             <Grid item xs={12} sm={6} md={4} key={place.id}>
-              <Card
-  sx={{ height: "100%", cursor: "pointer" }}
-  onClick={() => window.location.href = `/destination/${place.id}`}
->
-                <CardMedia
-                  component="img"
-                  height="190"
-                  image={place.image}
-                  alt={place.name}
-                />
-
-                <CardContent>
-                  <Typography variant="h6" fontWeight="bold">
-                    {place.name}
-                  </Typography>
-
-                  <Typography color="text.secondary" sx={{ mb: 1 }}>
-                    {place.city}
-                  </Typography>
-
-                  <Typography variant="body2" sx={{ mb: 2 }}>
-                    {place.description}
-                  </Typography>
-
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                    {place.activities.map((activity) => (
-                      <Chip
-                        key={activity}
-                        label={activity}
-                        size="small"
-                      />
-                    ))}
-                  </Box>
-                </CardContent>
-              </Card>
+              <DestinationCard place={place} />
             </Grid>
           ))}
         </Grid>
       )}
+            <SuggestionForm />
     </Container>
   );
 }

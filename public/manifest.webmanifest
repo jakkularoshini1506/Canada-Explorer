@@ -1,0 +1,18 @@
+
+{
+  "name": "Canada Explorer",
+  "short_name": "Canada Explorer",
+  "description": "Discover beautiful Canadian destinations for every season.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8F4",
+  "theme_color": "#245C45",
+  "icons": [
+    {
+      "src": "/canada-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
